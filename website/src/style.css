@@ -925,3 +925,6 @@ html.lang-anim .footer-inner {
     transform: translateY(10px);
   }
 }
+
+.demo-frame { border-radius: 24px; overflow: hidden; border: 1px solid var(--hairline, rgba(255,255,255,0.12)); box-shadow: 0 20px 60px rgba(0,0,0,0.35); background: #000; }
+.demo-frame iframe { width: 100%; height: 78vh; min-height: 520px; border: 0; display: block; }
