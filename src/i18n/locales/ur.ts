@@ -343,6 +343,20 @@ const ur: Translation = {
     hint: 'سوالات صرف ایپ میں محفوظ ۹۹ ناموں کے ڈیٹا سے ہیں۔',
   },
 
+  shareStudio: {
+    title: 'اشتراک اسٹوڈیو',
+    ayah: 'آیت',
+    share: 'اشتراک',
+    save: 'محفوظ',
+    saved: 'محفوظ ہو گیا',
+    permission: 'لائبریری کی اجازت درکار',
+    error: 'تصویر نہیں بن سکی',
+    hint: 'اعلیٰ ریزولوشن PNG، شیئر کے لیے تیار۔',
+    tpl_minimal: 'سادہ',
+    tpl_ornate: 'خوبصورت',
+    tpl_dark: 'گہرا',
+  },
+
   settings: {
     title: 'ترتیبات',
     appearance: 'ظاہری شکل',

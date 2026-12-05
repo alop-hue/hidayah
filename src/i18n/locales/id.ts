@@ -343,6 +343,20 @@ const id: Translation = {
     hint: 'Pertanyaan hanya dari data 99 Nama yang tersimpan.',
   },
 
+  shareStudio: {
+    title: 'Studio berbagi',
+    ayah: 'Ayat',
+    share: 'Bagikan',
+    save: 'Simpan',
+    saved: 'Tersimpan',
+    permission: 'Izin pustaka diperlukan',
+    error: 'Gagal membuat gambar',
+    hint: 'PNG resolusi tinggi, siap dibagikan.',
+    tpl_minimal: 'Minimal',
+    tpl_ornate: 'Hias',
+    tpl_dark: 'Gelap',
+  },
+
   settings: {
     title: 'Pengaturan',
     appearance: 'Tampilan',

@@ -343,6 +343,20 @@ const de: Translation = {
     hint: 'Fragen stammen nur aus den mitgelieferten 99 Namen.',
   },
 
+  shareStudio: {
+    title: 'Teilen-Studio',
+    ayah: 'Vers',
+    share: 'Teilen',
+    save: 'Speichern',
+    saved: 'Gespeichert',
+    permission: 'Bibliothekszugriff nötig',
+    error: 'Bild konnte nicht erstellt werden',
+    hint: 'Hochauflösendes PNG, teilbereit.',
+    tpl_minimal: 'Minimal',
+    tpl_ornate: 'Verziert',
+    tpl_dark: 'Dunkel',
+  },
+
   settings: {
     title: 'Einstellungen',
     appearance: 'Darstellung',

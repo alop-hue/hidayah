@@ -343,6 +343,20 @@ const fr: Translation = {
     hint: 'Les questions proviennent uniquement des 99 Noms intégrés.',
   },
 
+  shareStudio: {
+    title: 'Studio de partage',
+    ayah: 'Verset',
+    share: 'Partager',
+    save: 'Enregistrer',
+    saved: 'Enregistré',
+    permission: 'Permission bibliothèque requise',
+    error: "Impossible de créer l'image",
+    hint: 'PNG haute résolution, prêt à partager.',
+    tpl_minimal: 'Minimal',
+    tpl_ornate: 'Orné',
+    tpl_dark: 'Sombre',
+  },
+
   settings: {
     title: 'Réglages',
     appearance: 'Apparence',

@@ -341,6 +341,20 @@ const en = {
     hint: 'Questions come only from the bundled 99 Names data.',
   },
 
+  shareStudio: {
+    title: 'Share studio',
+    ayah: 'Verse',
+    share: 'Share',
+    save: 'Save',
+    saved: 'Saved',
+    permission: 'Library permission needed',
+    error: 'Could not create image',
+    hint: 'High-resolution PNG, ready to share.',
+    tpl_minimal: 'Minimal',
+    tpl_ornate: 'Ornate',
+    tpl_dark: 'Dark',
+  },
+
   settings: {
     title: 'Settings',
     appearance: 'Appearance',

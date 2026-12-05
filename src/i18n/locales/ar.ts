@@ -343,6 +343,20 @@ const ar: Translation = {
     hint: 'من بيانات الأسماء الحسنى المحفوظة في التطبيق.',
   },
 
+  shareStudio: {
+    title: 'استوديو المشاركة',
+    ayah: 'الآية',
+    share: 'مشاركة',
+    save: 'حفظ',
+    saved: 'تم الحفظ',
+    permission: 'نحتاج إذن المكتبة',
+    error: 'تعذّر الإنشاء',
+    hint: 'صورة PNG عالية الدقة، جاهزة للمشاركة.',
+    tpl_minimal: 'بسيط',
+    tpl_ornate: 'مزخرف',
+    tpl_dark: 'داكن',
+  },
+
   settings: {
     title: 'الإعدادات',
     appearance: 'المظهر',

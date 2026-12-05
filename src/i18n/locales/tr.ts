@@ -343,6 +343,20 @@ const tr: Translation = {
     hint: 'Sorular yalnızca uygulamadaki 99 isim verisinden gelir.',
   },
 
+  shareStudio: {
+    title: 'Paylaşım stüdyosu',
+    ayah: 'Ayet',
+    share: 'Paylaş',
+    save: 'Kaydet',
+    saved: 'Kaydedildi',
+    permission: 'Kütüphane izni gerekli',
+    error: 'Görüntü oluşturulamadı',
+    hint: 'Paylaşmaya hazır yüksek çözünürlüklü PNG.',
+    tpl_minimal: 'Sade',
+    tpl_ornate: 'Süslü',
+    tpl_dark: 'Koyu',
+  },
+
   settings: {
     title: 'Ayarlar',
     appearance: 'Görünüm',
