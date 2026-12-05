@@ -45,8 +45,8 @@ function GateScreen({ gate, retry }: { gate: Exclude<GateState, 'ready'>; retry:
     if (gate === 'error') return;
     const loop = RNAnimated.loop(
       RNAnimated.sequence([
-        RNAnimated.timing(sweep, { toValue: 1, duration: 1100, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
-        RNAnimated.timing(sweep, { toValue: 0, duration: 900, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
+        RNAnimated.timing(sweep, { toValue: 1, duration: 1400, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
+        RNAnimated.timing(sweep, { toValue: 0, duration: 1200, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
       ]),
     );
     loop.start();
@@ -80,7 +80,7 @@ function GateScreen({ gate, retry }: { gate: Exclude<GateState, 'ready'>; retry:
                   backgroundColor: colors.accent,
                   opacity: sweep.interpolate({ inputRange: [0, 1], outputRange: [0.35, 1] }),
                   transform: [
-                    { translateX: sweep.interpolate({ inputRange: [0, 1], outputRange: [-60, 60] }) },
+                    { translateX: sweep.interpolate({ inputRange: [0, 1], outputRange: [-24, 24] }) },
                   ],
                 },
               ]}
@@ -100,7 +100,7 @@ function AppShell() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg, direction: rtl ? 'rtl' : 'ltr' }}>
       <SystemBars style={colors.mode === 'light' ? 'dark' : 'light'} hidden={{ navigationBar: true }} />
-      <Stack screenOptions={{ headerShown: false }}>
+      <Stack screenOptions={{ headerShown: false, animation: 'fade', animationDuration: 220, contentStyle: { backgroundColor: colors.bg } }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="quran/[surah]" />
         <Stack.Screen name="quran/idx" />

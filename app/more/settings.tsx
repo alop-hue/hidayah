@@ -39,22 +39,28 @@ export default function SettingsScreen({ inTab = false }: { inTab?: boolean } = 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: space[3], paddingBottom: insets.bottom + (inTab ? 132 : space[8]) }}>
 
       <SectionLabel>{t('settings.appearance')}</SectionLabel>
-      <ListRow
-        icon={<Ionicons name="contrast-outline" size={20} color={colors.primary} />}
-        title={t('settings.theme')}
-        subtitle={t(`settings.themes.${theme}`)}
-        onPress={() => {
-          const idx = THEME_OPTIONS.indexOf(theme);
-          setTheme(THEME_OPTIONS[(idx + 1) % THEME_OPTIONS.length]);
-        }}
-        right={<Ionicons name="chevron-forward" size={18} color={colors.textTertiary} />}
-      />
-      {THEME_OPTIONS.map((opt) => (
-        <Pressable key={opt} onPress={() => setTheme(opt)} style={[styles.option, { borderBottomColor: colors.hairline }]}>
-          <Text variant="body" color={theme === opt ? 'primary' : 'text'}>{t(`settings.themes.${opt}`)}</Text>
-          {theme === opt && <Ionicons name="checkmark" size={18} color={colors.primary} />}
-        </Pressable>
-      ))}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space[2], paddingHorizontal: space[4] }}>
+        {(['system', 'light', 'dark', 'amoled'] as const).map((opt) => {
+          const selected = theme === opt;
+          return (
+            <Pressable
+              key={opt}
+              onPress={() => setTheme(opt)}
+              style={[
+                styles.langChip,
+                {
+                  borderColor: selected ? colors.primary : colors.hairline,
+                  backgroundColor: selected ? colors.primarySoft : colors.card,
+                },
+              ]}
+            >
+              <Text variant="bodySmall" font="uiBold" color={selected ? 'primary' : 'secondary'}>
+                {t(`settings.themes.${opt}`)}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
 
       <SectionLabel>{t('settings.language')}</SectionLabel>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space[2], paddingHorizontal: space[4] }}>
