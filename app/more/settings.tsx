@@ -144,7 +144,7 @@ export default function SettingsScreen({ inTab = false }: { inTab?: boolean } = 
       />
       <ListRow
         icon={<Ionicons name="headset-outline" size={20} color={colors.primary} />}
-        title={t('tools.audio')}
+        title={t('settings.downloads')}
         onPress={() => router.push('/more/downloads')}
         right={<Ionicons name="chevron-forward" size={18} color={colors.textTertiary} />}
       />

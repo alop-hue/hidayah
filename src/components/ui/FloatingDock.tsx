@@ -171,12 +171,12 @@ export function CustomTabBar({ state, navigation }: any) {
             blurTarget={dockBlurTarget}
             intensity={Platform.OS === 'android' ? 90 : 45}
             tint={mode === 'light' ? 'light' : 'dark'}
-            blurMethod="dimezisBlurViewSdk31Plus"
+            blurMethod={Platform.OS === 'android' && (Platform.Version as number) >= 31 ? 'dimezisBlurViewSdk31Plus' : 'none'}
             style={StyleSheet.absoluteFill}
           />
         ) : null}
         {/* tint + top specular highlight (liquid glass) */}
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.glass, opacity: 0.52 }]} />
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.glass, opacity: Platform.OS === 'android' && (Platform.Version as number) < 31 ? 0.78 : 0.52 }]} />
         <View style={[styles.specular, { backgroundColor: mode === 'light' ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.16)' }]} />
         <View
           ref={rowRef}
@@ -246,9 +246,9 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   iconCapsule: {
-    width: 52,
-    height: 32,
-    borderRadius: 16,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
   },
