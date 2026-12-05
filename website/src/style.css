@@ -929,8 +929,9 @@ html.lang-anim .footer-inner {
 .demo-frame { border-radius: 24px; overflow: hidden; border: 1px solid var(--hairline, rgba(255,255,255,0.12)); box-shadow: 0 20px 60px rgba(0,0,0,0.35); background: #000; }
 .demo-frame iframe { width: 100%; height: 78vh; min-height: 520px; border: 0; display: block; }
 
-/* ============ liquid glass redesign (app-aligned) ============ */
-:root {
+
+/* ============ liquid glass redesign (app-aligned, dark theme) ============ */
+[data-theme='dark'] {
   --green-deep: #050607;
   --green: #0a0c10;
   --gold: #c9a227;
@@ -948,32 +949,38 @@ html.lang-anim .footer-inner {
   --hairline: rgba(255, 255, 255, 0.10);
 }
 
-html, body {
+html[data-theme='dark'], html[data-theme='dark'] body {
   background: #050607;
-  color: var(--cream);
+  color: var(--cream, #f4f1e8);
 }
 
-body {
+html[data-theme='dark'] body {
   background:
     radial-gradient(1200px 600px at 80% -10%, rgba(201,162,39,0.16), transparent 60%),
     radial-gradient(900px 500px at 10% 110%, rgba(120,160,140,0.10), transparent 60%),
     #050607;
   background-attachment: fixed;
-  color: var(--cream);
+  color: var(--cream, #f4f1e8);
 }
 
-.nav {
+html[data-theme='dark'] .nav {
   background: rgba(5, 6, 7, 0.55) !important;
   backdrop-filter: blur(24px) saturate(1.4);
   -webkit-backdrop-filter: blur(24px) saturate(1.4);
   border-bottom: 1px solid var(--glass-border);
 }
 
-.nav a, .nav .brand { color: var(--cream); }
+html[data-theme='dark'] .nav a,
+html[data-theme='dark'] .nav .brand { color: var(--cream); }
 
-section, .section { background: transparent; }
+html[data-theme='dark'] section,
+html[data-theme='dark'] .section { background: transparent; }
 
-.feature, .card, .shot, .download-card, .demo-frame {
+html[data-theme='dark'] .feature,
+html[data-theme='dark'] .card,
+html[data-theme='dark'] .shot,
+html[data-theme='dark'] .download-card,
+html[data-theme='dark'] .demo-frame {
   background: var(--glass);
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(20px) saturate(1.3);
@@ -982,15 +989,22 @@ section, .section { background: transparent; }
   border-radius: 24px;
 }
 
-.feature h3, .card h3, h2, h1 { color: var(--cream); }
-.feature p, .card p, .lead { color: var(--ink-soft); }
+html[data-theme='dark'] .feature h3,
+html[data-theme='dark'] .card h3,
+html[data-theme='dark'] h2,
+html[data-theme='dark'] h1 { color: var(--cream); }
+html[data-theme='dark'] .feature p,
+html[data-theme='dark'] .card p,
+html[data-theme='dark'] .lead { color: var(--ink-soft); }
 
-.medallion {
+html[data-theme='dark'] .medallion {
   color: var(--gold);
   border-color: var(--gold-line);
 }
 
-.btn, .cta, button.primary {
+html[data-theme='dark'] .btn,
+html[data-theme='dark'] .cta,
+html[data-theme='dark'] button.primary {
   background: linear-gradient(180deg, #d6b24a, #a8831a);
   color: #0a0c10;
   border: 0;
@@ -999,23 +1013,35 @@ section, .section { background: transparent; }
   box-shadow: 0 8px 24px rgba(201,162,39,0.35);
 }
 
-.btn.secondary, .cta.ghost {
+html[data-theme='dark'] .btn.secondary,
+html[data-theme='dark'] .cta.ghost {
   background: var(--glass);
   border: 1px solid var(--glass-border);
   color: var(--cream);
   backdrop-filter: blur(12px);
 }
 
-h2 { letter-spacing: -0.01em; }
-h1, .hero-title { font-family: 'Amiri', serif; }
+html[data-theme='dark'] h1,
+html[data-theme='dark'] .hero-title { font-family: 'Amiri', serif; }
 
-img.shot, .shot img {
+html[data-theme='dark'] img.shot,
+html[data-theme='dark'] .shot img {
   border-radius: 18px;
   box-shadow: 0 12px 40px rgba(0,0,0,0.4);
 }
 
-.footer { color: var(--ink-soft); border-top: 1px solid var(--glass-border); }
+html[data-theme='dark'] .footer { color: var(--ink-soft); border-top: 1px solid var(--glass-border); }
 
-@media (prefers-color-scheme: light) {
-  /* keep dark glass regardless — app ships dark-first */
+/* light-mode glass: keep original cream look but soften panels */
+html[data-theme='light'] .feature,
+html[data-theme='light'] .card,
+html[data-theme='light'] .shot,
+html[data-theme='light'] .download-card,
+html[data-theme='light'] .demo-frame {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(0,0,0,0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+  border-radius: 24px;
 }
