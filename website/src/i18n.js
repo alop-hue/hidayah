@@ -58,7 +58,7 @@ export const I18N = {
     'alerts.li3': 'أعد استثناء هداية من «تحسين البطاقة» حتى يستمر في الخلفية.',
     'alerts.li4':
       'إذا تأخر التنبيه، فعّل «التشغيل التلقائي» للتطبيق من إعدادات النظام، ثم جرّب زر «اختبار بعد ١٠ ثوانٍ» في إعدادات التنبيهات.',
-    'dl.meta': 'الإصدار ١.٠.٠ · أندرويد ٧.٠ فأحدث · يعمل بدون إنترنت بعد التحميل',
+    'dl.meta': 'الإصدار ٢.٠.٠ · أندرويد ٧.٠ فأحدث · يعمل بدون إنترنت بعد التحميل',
     'dl.btn': 'تحميل APK مباشرة',
     'dl.note': `يُوزَّع الملف مباشرة عبر <a href="${GH_RELEASES}" target="_blank" rel="noopener noreferrer">إصدارات GitHub</a> بلا متجر وسيط وبلا حسابات.`,
     'foot.tag': 'مصحف ورفيق يومي، مفتوح المصدر',
@@ -124,7 +124,7 @@ export const I18N = {
     'alerts.li3': 'Exclude Hidayah from battery optimization so it can run in the background.',
     'alerts.li4':
       'If a reminder is late, enable Autostart for the app in system settings, then try the “Test after 10 seconds” button in notification settings.',
-    'dl.meta': 'Version 1.0.0 · Android 7.0+ · Works offline after download',
+    'dl.meta': 'Version 2.0.0 · Android 7.0+ · Works offline after download',
     'dl.btn': 'Download the APK directly',
     'dl.note': `Distributed directly through <a href="${GH_RELEASES}" target="_blank" rel="noopener noreferrer">GitHub Releases</a>, with no middle-man store and no accounts.`,
     'foot.tag': 'A mushaf and daily companion, open source',
@@ -190,7 +190,7 @@ export const I18N = {
     'alerts.li3': 'Excluez Hidayah de l’optimisation batterie pour qu’il fonctionne en arrière-plan.',
     'alerts.li4':
       'Si un rappel est tardif, activez le démarrage automatique de l’application dans les réglages système, puis essayez le bouton « Test dans 10 secondes » dans les réglages de notification.',
-    'dl.meta': 'Version 1.0.0 · Android 7.0+ · Fonctionne hors ligne après le téléchargement',
+    'dl.meta': 'Version 2.0.0 · Android 7.0+ · Fonctionne hors ligne après le téléchargement',
     'dl.btn': 'Télécharger l’APK directement',
     'dl.note': `Distribué directement via <a href="${GH_RELEASES}" target="_blank" rel="noopener noreferrer">les publications GitHub</a>, sans boutique intermédiaire et sans compte.`,
     'foot.tag': 'Un mushaf et compagnon quotidien, open source',
@@ -256,7 +256,7 @@ export const I18N = {
     'alerts.li3': 'Nimm Hidayah von der Akku-Optimierung aus, damit es im Hintergrund läuft.',
     'alerts.li4':
       'Kommt die Erinnerung spät, aktiviere den Autostart der App in den Systemeinstellungen und versuche dann die Schaltfläche „Test in 10 Sekunden“ in den Benachrichtigungseinstellungen.',
-    'dl.meta': 'Version 1.0.0 · Android 7.0+ · Nach dem Download offline nutzbar',
+    'dl.meta': 'Version 2.0.0 · Android 7.0+ · Nach dem Download offline nutzbar',
     'dl.btn': 'APK direkt herunterladen',
     'dl.note': `Verteilt direkt über <a href="${GH_RELEASES}" target="_blank" rel="noopener noreferrer">GitHub-Releases</a>, ohne Zwischenhändler und ohne Konto.`,
     'foot.tag': 'Ein Mushaf und täglicher Begleiter, Open Source',
@@ -322,7 +322,7 @@ export const I18N = {
     'alerts.li3': 'Keluarkan Hidayah dari optimasi baterai agar tetap berjalan di latar belakang.',
     'alerts.li4':
       'Jika pengingat terlambat, aktifkan Mulai otomatis untuk aplikasi di pengaturan sistem, lalu coba tombol “Uji dalam 10 detik” di pengaturan notifikasi.',
-    'dl.meta': 'Versi 1.0.0 · Android 7.0+ · Berfungsi luring setelah diunduh',
+    'dl.meta': 'Versi 2.0.0 · Android 7.0+ · Berfungsi luring setelah diunduh',
     'dl.btn': 'Unduh APK langsung',
     'dl.note': `Distribusi langsung lewat <a href="${GH_RELEASES}" target="_blank" rel="noopener noreferrer">rilis GitHub</a>, tanpa toko perantara dan tanpa akun.`,
     'foot.tag': 'Mushaf dan teman harian, open source',
@@ -388,7 +388,7 @@ export const I18N = {
     'alerts.li3': 'Arka planda çalışması için Hidayah’u pil iyileştirmesinden hariç tutun.',
     'alerts.li4':
       'Hatırlatma geç geliyorsa sistem ayarlarında uygulamanın Otomatik başlat seçeneğini etkinleştirin, ardından bildirim ayarlarındaki “10 saniye sonra test” düğmesini deneyin.',
-    'dl.meta': 'Sürüm 1.0.0 · Android 7.0+ · İndirdikten sonra çevrimdışı çalışır',
+    'dl.meta': 'Sürüm 2.0.0 · Android 7.0+ · İndirdikten sonra çevrimdışı çalışır',
     'dl.btn': 'APK’yı doğrudan indir',
     'dl.note': `Doğrudan <a href="${GH_RELEASES}" target="_blank" rel="noopener noreferrer">GitHub sürümleri</a> üzerinden dağıtılır; aracı mağaza yok, hesap yok.`,
     'foot.tag': 'Bir mushaf ve günlük yoldaş, açık kaynak',
@@ -454,7 +454,7 @@ export const I18N = {
     'alerts.li3': 'پس منظر میں چلتی رہے اس کے لیے هداية کو بیٹری بہتر سازی سے مستثنیٰ کریں۔',
     'alerts.li4':
       'اگر یاددہانی دیر سے پہنچے تو سسٹم سیٹنگز میں ایپ کا Autostart آن کریں، پھر نوٹیفکیشن سیٹنگز میں «10 سیکنڈ بعد ٹیسٹ» بٹن آزمائیں۔',
-    'dl.meta': 'ورژن 1.0.0 · اینڈروڈ 7.0+ · ڈاؤن لوڈ کے بعد آف لائن چلتا ہے',
+    'dl.meta': 'ورژن 2.0.0 · اینڈروڈ 7.0+ · ڈاؤن لوڈ کے بعد آف لائن چلتا ہے',
     'dl.btn': 'براہِ راست APK ڈاؤن لوڈ کریں',
     'dl.note': `براہِ راست <a href="${GH_RELEASES}" target="_blank" rel="noopener noreferrer">GitHub Releases</a> سے تقسیم، کوئی اسٹور یا اکاؤنٹ نہیں۔`,
     'foot.tag': 'مصحف اور روزمرہ ساتھی، اوپن سورس',
