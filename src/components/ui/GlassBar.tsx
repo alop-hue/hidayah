@@ -21,7 +21,7 @@ export function GlassBar({
   children,
   style,
   blurTarget,
-  radius = 24,
+  radius = 20,
 }: {
   children: React.ReactNode;
   style?: StyleProp<ViewStyle>;
@@ -45,7 +45,7 @@ export function GlassBar({
       {canBlur ? (
         <BlurView
           blurTarget={blurTarget}
-          intensity={Platform.OS === 'android' ? 80 : 40}
+          intensity={Platform.OS === 'android' ? 70 : 38}
           tint={mode === 'light' ? 'light' : 'dark'}
           blurMethod={
             Platform.OS === 'android'
@@ -61,14 +61,23 @@ export function GlassBar({
         pointerEvents="none"
         style={[
           StyleSheet.absoluteFill,
-          { backgroundColor: colors.glass, opacity: canBlur ? 0.4 : 1 },
+          { backgroundColor: colors.glass, opacity: canBlur ? 0.34 : 1 },
+        ]}
+      />
+      {/* top specular + faint bottom inner-shadow give the frosted pane depth
+          while staying lighter and flatter than the dock's round pill. */}
+      <View
+        pointerEvents="none"
+        style={[
+          styles.specular,
+          { backgroundColor: mode === 'light' ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.2)' },
         ]}
       />
       <View
         pointerEvents="none"
         style={[
-          styles.specular,
-          { backgroundColor: mode === 'light' ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.16)' },
+          styles.bottomShade,
+          { backgroundColor: mode === 'light' ? 'rgba(14,15,17,0.05)' : 'rgba(0,0,0,0.22)' },
         ]}
       />
       {children}
@@ -88,9 +97,17 @@ const styles = StyleSheet.create({
   specular: {
     position: 'absolute',
     top: 0,
-    left: 16,
-    right: 16,
+    left: 14,
+    right: 14,
     height: StyleSheet.hairlineWidth * 2,
-    opacity: 0.8,
+    opacity: 0.85,
+  },
+  bottomShade: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: 1,
+    opacity: 0.6,
   },
 });

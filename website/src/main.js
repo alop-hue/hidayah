@@ -222,3 +222,55 @@ document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = String(new Date().getFullYear());
 });
+
+/* ——— ambient parallax: orbs drift with the cursor (idle when untouched) ——— */
+if (!REDUCED && HOVER) {
+  const orbs = [...document.querySelectorAll('[data-orb]')];
+  let raf = 0;
+  let tx = 0;
+  let ty = 0;
+  const apply = () => {
+    raf = 0;
+    orbs.forEach((orb, i) => {
+      const depth = (i + 1) * 6;
+      orb.style.setProperty('--px', (tx * depth).toFixed(1) + 'px');
+      orb.style.setProperty('--py', (ty * depth).toFixed(1) + 'px');
+    });
+  };
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      tx = (e.clientX / window.innerWidth - 0.5) * 2;
+      ty = (e.clientY / window.innerHeight - 0.5) * 2;
+      if (!raf) raf = requestAnimationFrame(apply);
+    },
+    { passive: true },
+  );
+}
+
+/* ——— card spotlight follows the pointer ——— */
+if (!REDUCED && HOVER) {
+  document.querySelectorAll('.card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+      card.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+  });
+}
+
+/* ——— magnetic buttons: gentle pull toward the pointer ——— */
+if (!REDUCED && HOVER) {
+  const clamp2 = (v, a, b) => Math.min(b, Math.max(a, v));
+  document.querySelectorAll('.magnetic').forEach((btn) => {
+    btn.addEventListener('pointermove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = clamp2((e.clientX - (r.left + r.width / 2)) * 0.18, -10, 10);
+      const y = clamp2((e.clientY - (r.top + r.height / 2)) * 0.22, -8, 8);
+      btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    });
+    btn.addEventListener('pointerleave', () => {
+      btn.style.transform = '';
+    });
+  });
+}

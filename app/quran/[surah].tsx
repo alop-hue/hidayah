@@ -16,6 +16,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { Button, Segmented, Text, Toggle, LoadingState } from '@/components/ui';
+import { GlassBar } from '@/components/ui/GlassBar';
 import { ResizableSheet } from '@/components/ui/Sheet';
 import { MushafReader } from '@/components/quran/MushafReader';
 import { getAyahs, getSurah, getSurahTranslations, getTafsir, type AyahRow, type SurahRow, type TafsirRow, type TranslationRow, TAFSIR_BY_LANG, TAFSIR_SOURCES, TRANSLATION_EDITIONS } from '@/db/queries';
@@ -366,8 +367,8 @@ export default function ReaderScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <View style={[styles.header, { flexDirection: 'row', backgroundColor: colors.bgElevated, borderBottomColor: colors.hairline, paddingTop: insets.top }]}>
-        <View style={styles.headerRow}>
+      <View style={{ paddingTop: insets.top, backgroundColor: colors.bg }}>
+        <GlassBar style={styles.headerRow}>
           <Pressable onPress={() => router.back()} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('common.back')}>
             <Ionicons name="chevron-back" size={24} color={colors.text} />
           </Pressable>
@@ -393,7 +394,7 @@ export default function ReaderScreen() {
           >
             <Ionicons name={playingThis ? 'pause' : 'play'} size={18} color={colors.primary} />
           </Pressable>
-        </View>
+        </GlassBar>
       </View>
 
       {pickedVerse ? (
@@ -981,7 +982,7 @@ const styles = StyleSheet.create({
   actionAyah: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginHorizontal: 2 },
   barAction: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2, paddingVertical: 4 },
   barClose: { width: 24, height: 32, alignItems: 'center', justifyContent: 'center' },
-  headerRow: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space[2], paddingHorizontal: space[3], paddingVertical: space[2] },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: space[2], paddingHorizontal: space[3], paddingVertical: space[2], marginHorizontal: space[4], marginTop: space[2], marginBottom: space[2] },
   iconBtn: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   controlsWrap: { paddingBottom: space[2] },
   controls: { flexDirection: 'row', gap: space[4], paddingHorizontal: space[3] },
