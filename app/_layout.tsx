@@ -95,8 +95,10 @@ function GateScreen({ gate, retry }: { gate: Exclude<GateState, 'ready'>; retry:
 
 function AppShell() {
   const { colors } = useTheme();
-  const language = i18n.language;
-  const rtl = isRtl(language);
+  // Subscribe to language changes so the whole tree flips direction without a
+  // relaunch (I18nManager.forceRTL alone only applies on the next start).
+  const language = useSettings((s) => s.language) ?? i18n.language;
+  const rtl = isRtl(language) || i18n.dir() === 'rtl';
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg, direction: rtl ? 'rtl' : 'ltr' }}>
       <SystemBars style={colors.mode === 'light' ? 'dark' : 'light'} hidden={{ navigationBar: true }} />

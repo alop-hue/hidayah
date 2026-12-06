@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Segmented, Text, LoadingState } from '@/components/ui';
 import { AnimatedPressable } from '@/components/ui/AnimatedPressable';
+import { GlassBar } from '@/components/ui/GlassBar';
 import { getByJuz, getByPage, getSurahs, type SurahRow } from '@/db/queries';
 import bundledSurahs from '@/../assets/data/surahs.json';
 
@@ -45,7 +46,7 @@ export default function QuranTab() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg, paddingTop: insets.top }}>
-      <View style={styles.topBar}>
+      <GlassBar style={styles.topBar}>
         <Text variant="title" font="uiBold">
           {t('quran.title')}
         </Text>
@@ -62,7 +63,7 @@ export default function QuranTab() {
             {t('quran.search')}
           </Text>
         </Pressable>
-      </View>
+      </GlassBar>
 
       <View style={styles.segRow}>
         <Segmented<Mode>
@@ -210,7 +211,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: space[4],
-    paddingVertical: space[3],
+    paddingVertical: space[2],
+    marginHorizontal: space[4],
+    marginTop: space[2],
+    marginBottom: space[2],
   },
   searchBtn: {
     flexDirection: 'row',

@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { AnimatedPressable } from '@/components/ui/AnimatedPressable';
+import { GlassBar } from '@/components/ui/GlassBar';
 import { LoadingState, Text } from '@/components/ui';
 import { getAdhkarByCategory, getAdhkarCategories, type AdhkarRow } from '@/db/queries';
 import { bumpActivity } from '@/db/userdb';
@@ -95,7 +96,7 @@ export default function DhikrScreen({ inTab = false }: { inTab?: boolean } = {})
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg, paddingTop: insets.top }}>
-      <View style={[styles.header, { flexDirection: 'row' }]}>
+      <GlassBar style={[styles.header, { flexDirection: 'row' }]}>
         {inTab ? (
           <View style={{ width: 38 }} />
         ) : (
@@ -120,14 +121,18 @@ export default function DhikrScreen({ inTab = false }: { inTab?: boolean } = {})
         >
           <Ionicons name="refresh" size={18} color={colors.textSecondary} />
         </AnimatedPressable>
-      </View>
+      </GlassBar>
 
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: space[5], gap: space[2], paddingVertical: space[3] }}
-        style={{ flexGrow: 0 }}
-      >
+      {/* Fixed-height viewport: a horizontal ScrollView in a flex column can be
+          squashed by the list below and clip the chip text, so we pin its height
+          and center the chips instead of stretching them. */}
+      <View style={styles.chipViewport}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ paddingHorizontal: space[5], gap: space[2], alignItems: 'center' }}
+          style={{ flexGrow: 0 }}
+        >
         {categories.map((c) => {
           const selected = active === c;
           const icon = CATEGORY_ICONS[c] ?? 'leaf-outline';
@@ -149,14 +154,15 @@ export default function DhikrScreen({ inTab = false }: { inTab?: boolean } = {})
                 variant="caption"
                 font="uiBold"
                 numberOfLines={1}
-                style={{ color: selected ? colors.bg : colors.textSecondary, fontSize: 12, lineHeight: 18, flexShrink: 0 }}
+                style={{ color: selected ? colors.bg : colors.textSecondary, fontSize: 12, lineHeight: 20, flexShrink: 0 }}
               >
                 {t(`dhikr.categories.${c}`)}
               </Text>
             </AnimatedPressable>
           );
         })}
-      </ScrollView>
+        </ScrollView>
+      </View>
 
       {!items ? (
         <LoadingState />
@@ -240,9 +246,11 @@ const styles = StyleSheet.create({
   header: {
     alignItems: 'center',
     gap: space[3],
-    paddingHorizontal: space[5],
-    paddingTop: space[3],
-    paddingBottom: space[1],
+    paddingHorizontal: space[3],
+    paddingVertical: space[2],
+    marginHorizontal: space[4],
+    marginTop: space[2],
+    marginBottom: space[3],
   },
   iconBtn: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
   chip: {
@@ -255,6 +263,7 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     borderWidth: StyleSheet.hairlineWidth * 2,
   },
+  chipViewport: { height: 60 },
   card: {
     borderWidth: StyleSheet.hairlineWidth * 2,
     borderRadius: 20,

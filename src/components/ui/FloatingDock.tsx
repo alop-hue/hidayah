@@ -128,8 +128,15 @@ export function CustomTabBar({ state, navigation }: any) {
         <View
           style={[
             styles.iconCapsule,
-            focused && {
-              backgroundColor: mode === 'light' ? 'rgba(14,15,17,0.07)' : 'rgba(255,255,255,0.12)',
+            // Always provide a backgroundColor (transparent when inactive) so the
+            // rounded background drawable is created once. Conditionally adding a
+            // background later makes Android draw a square highlight.
+            {
+              backgroundColor: focused
+                ? mode === 'light'
+                  ? 'rgba(14,15,17,0.10)'
+                  : 'rgba(255,255,255,0.14)'
+                : 'transparent',
             },
           ]}
         >
@@ -171,12 +178,28 @@ export function CustomTabBar({ state, navigation }: any) {
             blurTarget={dockBlurTarget}
             intensity={Platform.OS === 'android' ? 90 : 45}
             tint={mode === 'light' ? 'light' : 'dark'}
-            blurMethod={Platform.OS === 'android' && (Platform.Version as number) >= 31 ? 'dimezisBlurViewSdk31Plus' : 'none'}
+            blurMethod={
+              Platform.OS === 'android'
+                ? (Platform.Version as number) >= 31
+                  ? 'dimezisBlurViewSdk31Plus'
+                  : 'dimezisBlurView'
+                : undefined
+            }
             style={StyleSheet.absoluteFill}
           />
         ) : null}
         {/* tint + top specular highlight (liquid glass) */}
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.glass, opacity: Platform.OS === 'android' && (Platform.Version as number) < 31 ? 0.78 : 0.52 }]} />
+        <View
+          style={[
+            StyleSheet.absoluteFill,
+            {
+              backgroundColor: colors.glass,
+              // When a real blur is running underneath, keep this tint light so
+              // the blur shows through; otherwise lean on the frosted tint.
+              opacity: BlurView ? (Platform.OS === 'android' ? 0.32 : 0.4) : 0.8,
+            },
+          ]}
+        />
         <View style={[styles.specular, { backgroundColor: mode === 'light' ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.16)' }]} />
         <View
           ref={rowRef}
@@ -249,6 +272,8 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
+    backgroundColor: 'transparent',
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -9,6 +9,7 @@ import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
 import { Text, Toggle } from '@/components/ui';
 import { AnimatedPressable } from '@/components/ui/AnimatedPressable';
+import { GlassBar } from '@/components/ui/GlassBar';
 import { DOCK_SPACE } from '@/components/ui/FloatingDock';
 import { ResizableSheet } from '@/components/ui/Sheet';
 import { getSurah } from '@/db/queries';
@@ -151,7 +152,8 @@ export default function HomeScreen() {
         }}
       >
         {/* header: mark + location */}
-        <Animated.View entering={FadeIn.duration(360)} style={styles.topRow}>
+        <Animated.View entering={FadeIn.duration(360)}>
+          <GlassBar style={styles.topRow}>
           <Ionicons name="moon" size={15} color={colors.textSecondary} />
           <Pressable
             onPress={() => router.push('/more/settings')}
@@ -164,6 +166,7 @@ export default function HomeScreen() {
               {locationLabel}
             </Text>
           </Pressable>
+          </GlassBar>
         </Animated.View>
 
         {/* next prayer hero */}
@@ -322,7 +325,7 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: space[4] },
+  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space[3], paddingVertical: space[2], marginBottom: space[4] },
   tileWrap: { width: '48.3%', flexGrow: 1 },
   exploreHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   tuneBtn: { width: 30, height: 30, borderRadius: 15, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center' },

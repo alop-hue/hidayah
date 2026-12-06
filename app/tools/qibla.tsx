@@ -8,6 +8,7 @@ import * as Location from 'expo-location';
 import { Magnetometer } from 'expo-sensors';
 
 import { AnimatedPressable } from '@/components/ui/AnimatedPressable';
+import { GlassBar } from '@/components/ui/GlassBar';
 import { ResizableSheet } from '@/components/ui/Sheet';
 import { Text, LoadingState } from '@/components/ui';
 import { qiblaDirection } from '@/services/prayer';
@@ -95,7 +96,7 @@ export default function QiblaScreen({ inTab = false }: { inTab?: boolean } = {})
         {inTab ? (
           <View style={{ height: space[6] }} />
         ) : (
-          <View style={[styles.topBar, { flexDirection: 'row' }]}>
+          <GlassBar style={[styles.topBar, { flexDirection: 'row' }]}>
             <AnimatedPressable
               onPress={() => router.back()}
               accessibilityLabel={t('common.back')}
@@ -104,7 +105,7 @@ export default function QiblaScreen({ inTab = false }: { inTab?: boolean } = {})
               <Ionicons name="chevron-back" size={20} color={colors.text} />
             </AnimatedPressable>
             <View style={{ width: 34 }} />
-          </View>
+          </GlassBar>
         )}
 
         <Text variant="micro" font="uiBold" color="tertiary" style={styles.kicker}>
@@ -249,7 +250,7 @@ function haversine(lat1: number, lng1: number, lat2: number, lng2: number): numb
 }
 
 const styles = StyleSheet.create({
-  topBar: { alignItems: 'center', justifyContent: 'space-between', paddingTop: space[3], paddingBottom: space[4] },
+  topBar: { alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space[3], paddingVertical: space[2], marginTop: space[2], marginBottom: space[3] },
   iconBtn: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   kicker: { letterSpacing: 1.8, textTransform: 'uppercase' },
   dial: {

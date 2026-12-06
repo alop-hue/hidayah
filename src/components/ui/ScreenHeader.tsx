@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AnimatedPressable } from '@/components/ui/AnimatedPressable';
+import { GlassBar } from '@/components/ui/GlassBar';
 import { Text } from '@/components/ui';
 import { useTheme } from '@/theme/ThemeContext';
 import { space } from '@/theme/tokens';
@@ -18,14 +19,14 @@ type Props = {
 };
 
 /**
- * Shared page header: a circular glass back button, a left-aligned title and
- * optional trailing action. No bar, no border — the page surface runs to the
- * top edge, matching the reference boards.
+ * Shared page header rendered as a floating liquid-glass bar: a circular glass
+ * back button, a title and optional trailing action. The frosted surface makes
+ * every screen's top bar match the dock's language.
  */
 export function ScreenHeader({ title, subtitle, onBack, backIcon = 'chevron-back', right, large = true }: Props) {
   const { colors } = useTheme();
   return (
-    <View style={styles.wrap}>
+    <GlassBar style={styles.wrap}>
       {onBack ? (
         <AnimatedPressable
           onPress={onBack}
@@ -48,7 +49,7 @@ export function ScreenHeader({ title, subtitle, onBack, backIcon = 'chevron-back
         ) : null}
       </View>
       {right ?? <View style={styles.iconBtn} />}
-    </View>
+    </GlassBar>
   );
 }
 
@@ -57,9 +58,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: space[3],
-    paddingHorizontal: space[5],
-    paddingTop: space[3],
-    paddingBottom: space[3],
+    paddingHorizontal: space[3],
+    paddingVertical: space[2],
+    marginHorizontal: space[4],
+    marginTop: space[2],
+    marginBottom: space[2],
   },
   iconBtn: {
     width: 38,
