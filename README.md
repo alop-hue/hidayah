@@ -6,17 +6,17 @@ Offline-first Quran companion built with **Expo SDK 57** (React Native, expo-rou
 
 ## Features
 
-- **Quran** — 114 surahs, juz/page browsing, Uthmani Hafs text, 9 translations, 3 tafsir sources (Ibn Kathir, As-Sa'di, Jalalayn), tajweed coloring, word-by-word, verse sheet (bookmark / note / copy / share), full-text search
-- **Mushaf reader** — inline verse flow with ornate ayah markers, unified theme palette, and five reading presets (Mushaf, Comfort, Large, Compact, Contrast)
-- **Memorization mode** — verse-repeat audio (×1/×3/×5/×10), tap-to-hide self-testing, per-verse memorized tracking, per-surah progress grid
-- **Audio** — 12 reciters (Alafasy, Al-Dosari, Al-Muaiqly, Al-Ghamdi, Al-Shuraim, Basit, Husary, Minshawi, …), background playback, sleep timer, playback speed, gapless surahs, offline downloads
-- **Hadith** — 9 books (Bukhari, Muslim, Nasa'i, Abu Dawud, Tirmidhi, Ibn Majah, Muwatta Malik, Riyad as-Salihin, Nawawi 40), search, bookmarks, share
-- **Prayer times** — 11 calculation methods (adhan lib), GPS or manual coordinates, qibla direction, per-prayer reminders with athan sounds, offsets, and an exact-alarm flow on Android
-- **Daily tools** — Qibla compass, Tasbih counter, morning/evening adhkar, Hijri calendar + Islamic events, 99 Names study + quiz, private activity progress
-- **Share studio** — turn any verse into a themed, shareable image
-- **Customizable home** — reorder or hide dashboard tiles; choices persist locally
-- **i18n** — 7 languages: English, العربية, Türkçe, Bahasa Indonesia, اردو, Français, Deutsch (full RTL support)
-- **Liquid-glass UI** — frosted dock, glass top bars, OLED-black canvas, one restrained sage accent
+- **Quran** 114 surahs, juz/page browsing, Uthmani Hafs text, 9 translations, 3 tafsir sources (Ibn Kathir, As-Sa'di, Jalalayn), tajweed coloring, word-by-word, verse sheet (bookmark / note / copy / share), full-text search
+- **Mushaf reader** inline verse flow with ornate ayah markers, unified theme palette, and five reading presets (Mushaf, Comfort, Large, Compact, Contrast)
+- **Memorization mode** verse-repeat audio (×1/×3/×5/×10), tap-to-hide self-testing, per-verse memorized tracking, per-surah progress grid
+- **Audio** 12 reciters (Alafasy, Al-Dosari, Al-Muaiqly, Al-Ghamdi, Al-Shuraim, Basit, Husary, Minshawi, …), background playback, sleep timer, playback speed, gapless surahs, offline downloads
+- **Hadith** 9 books (Bukhari, Muslim, Nasa'i, Abu Dawud, Tirmidhi, Ibn Majah, Muwatta Malik, Riyad as-Salihin, Nawawi 40), search, bookmarks, share
+- **Prayer times**  11 calculation methods (adhan lib), GPS or manual coordinates, qibla direction, per-prayer reminders with athan sounds, offsets, and an exact-alarm flow on Android
+- **Daily tools**  Qibla compass, Tasbih counter, morning/evening adhkar, Hijri calendar + Islamic events, 99 Names study + quiz, private activity progress
+- **Share studio**  turn any verse into a themed, shareable image
+- **Customizable home**  reorder or hide dashboard tiles; choices persist locally
+- **i18n**  7 languages: English, العربية, Türkçe, Bahasa Indonesia, اردو, Français, Deutsch (full RTL support)
+- **Liquid-glass UI**  frosted dock, glass top bars, OLED-black canvas, one restrained sage accent
 
 ## Screenshots
 
@@ -85,7 +85,7 @@ scripts/build-aux-data.mjs  regenerates the auxiliary Qira'at/timing data
 ## Data sources
 
 Quran text & translations: Tanzil / quran-api. Tafsir: public JSON archives. Hadith: HadithsJSONFormat archive. Recitations: mp3quran.net. Adhan: archive.org. App code: MIT.
-
+**give feedback immediately if any of the info is wrong**
 ## Privacy
 
 No accounts, no analytics, no network required for scripture. All user data is local and can be exported or deleted from the app.
