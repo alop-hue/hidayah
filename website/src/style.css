@@ -140,7 +140,10 @@ p {
 }
 
 [data-theme='light'] .aurora {
-  opacity: 0.4;
+  opacity: 0.32;
+}
+[data-theme='light'] .orb {
+  opacity: 0.28;
 }
 
 .orb {
@@ -234,8 +237,8 @@ p {
 
 .glass {
   background: var(--glass);
-  -webkit-backdrop-filter: blur(20px) saturate(1.2);
-  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(26px) saturate(1.35);
+  backdrop-filter: blur(26px) saturate(1.35);
   border: 1px solid var(--line);
 }
 
@@ -246,6 +249,26 @@ p {
   z-index: 50;
   padding: 16px clamp(14px, 4vw, 30px);
   transition: padding 0.4s var(--ease);
+}
+
+/* Full-width frosted strip behind the floating pill once the page scrolls. */
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: color-mix(in srgb, var(--bg) 58%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  border-bottom: 1px solid transparent;
+  transition: opacity 0.45s var(--ease), border-color 0.45s var(--ease);
+  pointer-events: none;
+}
+
+.nav.scrolled::before {
+  opacity: 1;
+  border-bottom-color: var(--line);
 }
 
 .nav-inner {
@@ -603,10 +626,23 @@ p {
 }
 
 .phone img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top center;
+}
+
+/* Theme-aware screenshots: show the light set only on the light site. */
+.shot-light {
+  display: none;
+}
+[data-theme='light'] .shot-dark {
+  display: none;
+}
+[data-theme='light'] .shot-light {
+  display: block;
 }
 
 .phone-notch {
@@ -683,6 +719,11 @@ p {
   animation-name: marquee-rtl;
 }
 
+[data-theme='light'] .marquee {
+  background: linear-gradient(90deg, transparent, rgba(34, 73, 58, 0.07), transparent);
+  border-color: rgba(17, 19, 16, 0.12);
+}
+
 @keyframes marquee-rtl {
   to {
     transform: translateX(50%);
@@ -707,12 +748,19 @@ p {
 }
 
 .sec-head .eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  padding: 3px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--hg-radius-pill);
+  background: var(--glass-2);
   font-family: var(--font-latin);
-  font-size: 14px;
-  letter-spacing: 0.22em;
+  font-size: 13px;
+  letter-spacing: 0.18em;
   color: var(--gold);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .sec-head h2 {
@@ -945,12 +993,57 @@ p {
   background: color-mix(in srgb, var(--sage) 70%, transparent);
 }
 
+.demo-frame {
+  position: relative;
+}
+
 .demo-frame iframe {
   width: 100%;
   height: min(72vh, 720px);
   border: 0;
   display: block;
   background: var(--bg-2);
+}
+
+/* Themed splash shown while the live demo boots; fades out on iframe load. */
+.demo-splash {
+  position: absolute;
+  inset: 0;
+  top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--bg);
+  z-index: 2;
+  transition: opacity 0.5s var(--ease), visibility 0.5s;
+}
+
+.demo-splash-mark {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--gold);
+}
+
+.demo-spin {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  border-top-color: var(--sage);
+  animation: demo-spin 0.9s linear infinite;
+}
+
+.demo-frame.loaded .demo-splash {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes demo-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ------------------------------ download ------------------------------ */

@@ -37,6 +37,9 @@ export function GlassBar({
         {
           borderRadius: radius,
           borderColor: colors.glassBorder,
+          // Blur needs a transparent base; otherwise let the bar itself carry
+          // the frosted tint (avoids a stray overlay layer in light mode).
+          backgroundColor: canBlur ? 'transparent' : colors.glass,
           shadowColor: '#000',
         },
         style,
@@ -57,13 +60,12 @@ export function GlassBar({
           style={StyleSheet.absoluteFill}
         />
       ) : null}
-      <View
-        pointerEvents="none"
-        style={[
-          StyleSheet.absoluteFill,
-          { backgroundColor: colors.glass, opacity: canBlur ? 0.34 : 1 },
-        ]}
-      />
+      {canBlur ? (
+        <View
+          pointerEvents="none"
+          style={[StyleSheet.absoluteFill, { backgroundColor: colors.glass, opacity: 0.34 }]}
+        />
+      ) : null}
       {/* top specular + faint bottom inner-shadow give the frosted pane depth
           while staying lighter and flatter than the dock's round pill. */}
       <View

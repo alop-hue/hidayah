@@ -223,6 +223,15 @@ document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = String(new Date().getFullYear());
 });
 
+/* ——— demo splash: fade the themed boot screen once the iframe is ready ——— */
+const demoFrame = document.querySelector('.demo-frame');
+const demoIframe = demoFrame?.querySelector('iframe');
+if (demoFrame && demoIframe) {
+  const done = () => demoFrame.classList.add('loaded');
+  demoIframe.addEventListener('load', done);
+  setTimeout(done, 12000);
+}
+
 /* ——— ambient parallax: orbs drift with the cursor (idle when untouched) ——— */
 if (!REDUCED && HOVER) {
   const orbs = [...document.querySelectorAll('[data-orb]')];
